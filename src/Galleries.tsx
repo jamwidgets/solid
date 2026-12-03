@@ -21,7 +21,9 @@ export function GalleryIndex(props: GalleryIndexProps) {
   return <jamwidgets-gallery-index site-key={props.siteKey} endpoint={props.endpoint} deep-link={props.deepLink ? "" : undefined} />;
 }
 
-export interface RandomPhotoProps extends GalleryProps { seed?: string }
+export interface RandomPhotoProps extends GalleryProps {
+  seed?: string;
+}
 
 export function RandomPhoto(props: RandomPhotoProps) {
   return <jamwidgets-random-photo site-key={props.siteKey} slug={props.slug} endpoint={props.endpoint} tag={props.tag} seed={props.seed} />;

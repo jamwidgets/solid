@@ -19,9 +19,7 @@ import {
 // The shared fixture lives in the monorepo. Standalone package mirrors
 // don't have it, so they skip these suites.
 const fixture = new URL("../../jamwidgets-core/test/parity.ts", import.meta.url);
-const parity: typeof Parity | null = existsSync(fixture)
-  ? await import(/* @vite-ignore */ fixture.pathname)
-  : null;
+const parity: typeof Parity | null = existsSync(fixture) ? await import(/* @vite-ignore */ fixture.pathname) : null;
 const { CONFIG, expectRequest, PAGE, POLL, SERVER_ERROR, settle, stubApi, WIDGET_CASES } =
   parity ?? ({ WIDGET_CASES: [] } as unknown as typeof Parity);
 type Widget = Parity.Widget;

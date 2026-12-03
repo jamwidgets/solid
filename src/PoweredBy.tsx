@@ -16,7 +16,7 @@ export interface PoweredByProps {
 export function createPoweredBy(options: Omit<PoweredByProps, "class"> = {}): Accessor<boolean> {
   const [show, setShow] = createSignal(false);
   onMount(() => {
-    let config;
+    let config: ReturnType<typeof resolveConfig>;
     try {
       config = resolveConfig(options);
     } catch {
